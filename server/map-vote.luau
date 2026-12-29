@@ -1,9 +1,8 @@
--- rtv asks for a map vote, nominate <map> puts a map in it. With ! or / in front too.
 local STAY = "Keep playing"
 local wants, nominated, options = {}, {}, {}
-local cancelVote, coming, change = nil, nil, nil -- a vote that runs; the map that won, until it opens
+local cancelVote, coming, change = nil, nil, nil -- a vote that runs. the map that won, until it opens
 
--- Source Maps, if it is on, has maps too, and builds them itself.
+-- source maps has maps too, and builds them itself
 local function Maps()
     local all, more = GetMaps(), CallNative("source-maps.list") or ""
     for map in string.gmatch(more, "[^\n]+") do
@@ -137,7 +136,7 @@ local function Pick(player, args)
 end
 AddCommand("nominate", Pick, "nominate [map]")
 
--- The same words without anything in front.
+-- the same words without anything in front
 On("player_say", function(e)
     local word, args = string.match(Trim(e.text), "^(%a+)%s*(.*)$")
     word = string.lower(word or "")
